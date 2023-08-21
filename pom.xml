@@ -460,7 +460,7 @@
                         <configuration>
                             <platform>windows</platform>
                             <createZipball>true</createZipball>
-                            <additionalModules>jdk.crypto.ec</additionalModules>
+                            <additionalModules>jdk.crypto.ec,jdk.charsets</additionalModules>
                             <!--                            <administratorRequired>true</administratorRequired>-->
                             <winConfig>
 
@@ -490,7 +490,7 @@
                     <!--                        <configuration>-->
                     <!--                            <platform>linux</platform>-->
                     <!--                            <createTarball>true</createTarball>-->
-<!--                    <additionalModules>jdk.crypto.ec</additionalModules>-->
+                    <!--                            <additionalModules>jdk.crypto.ec,jdk.charsets</additionalModules>-->
                     <!--                            <jdkPath>X:\\path\to\linux\jdk</jdkPath>-->
                     <!--                        </configuration>-->
                     <!--                    </execution>-->
@@ -503,7 +503,7 @@
 <!--                                            <configuration>-->
 <!--                                                <platform>mac</platform>-->
 <!--                                                <createTarball>true</createTarball>-->
-<!--                                                <additionalModules>jdk.crypto.ec</additionalModules>-->
+<!--                                                <additionalModules>jdk.crypto.ec,jdk.charsets</additionalModules>-->
 <!--                                                &lt;!&ndash;                                                                                        <customizedJre>false</customizedJre>&ndash;&gt;-->
 <!--                                                &lt;!&ndash;                                                <jdkPath>X:\\path\to\mac\jdk</jdkPath>&ndash;&gt;-->
 <!--                                            </configuration>-->

@@ -100,7 +100,7 @@ public class UiConsts {
     /**
      * 二维码url
      */
-    public final static String QR_CODE_URL = "http://so47396bf.hb-bkt.clouddn.com/grace/qrCode-2024-12-11-19-58-38.jpg";
+    public final static String QR_CODE_URL = "https://gitee.com/zhoubochina/WePush/raw/5.x/assets/files/wx-zanshang.jpg";
 
     /**
      * 介绍二维码URL

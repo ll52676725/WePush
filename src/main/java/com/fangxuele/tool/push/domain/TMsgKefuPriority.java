@@ -101,6 +101,16 @@ public class TMsgKefuPriority implements Serializable {
         this.maPagePath = maPagePath == null ? null : maPagePath.trim();
     }
 
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
     public String getKefuMsgType() {
         return kefuMsgType;
     }

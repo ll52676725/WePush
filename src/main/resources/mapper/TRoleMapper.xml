@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fangxuele.tool.push.dao.TRoleMapper">
+    <resultMap id="BaseResultMap" type="com.fangxuele.tool.push.domain.TRole">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="role_name" jdbcType="VARCHAR" property="roleName"/>
+        <result column="role_desc" jdbcType="VARCHAR" property="roleDesc"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="modified_time" jdbcType="TIMESTAMP" property="modifiedTime"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select id, role_name, role_desc, create_time, modified_time
+        from t_role
+    </select>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select id, role_name, role_desc, create_time, modified_time
+        from t_role
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.fangxuele.tool.push.domain.TRole">
+        insert into t_role (role_name, role_desc, create_time, modified_time)
+        values (#{roleName}, #{roleDesc}, datetime('now'), datetime('now'))
+    </insert>
+
+    <update id="update" parameterType="com.fangxuele.tool.push.domain.TRole">
+        update t_role
+        set role_name = #{roleName},
+            role_desc = #{roleDesc},
+            modified_time = datetime('now')
+        where id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        delete from t_role
+        where id = #{id}
+    </delete>
+</mapper>

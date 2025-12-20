@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fangxuele.tool.push.dao.TPermissionMapper">
+    <resultMap id="BaseResultMap" type="com.fangxuele.tool.push.domain.TPermission">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="permission_name" jdbcType="VARCHAR" property="permissionName"/>
+        <result column="permission_key" jdbcType="VARCHAR" property="permissionKey"/>
+        <result column="permission_desc" jdbcType="VARCHAR" property="permissionDesc"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="modified_time" jdbcType="TIMESTAMP" property="modifiedTime"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select id, permission_name, permission_key, permission_desc, create_time, modified_time
+        from t_permission
+    </select>
+
+    <select id="selectByRoleId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select p.id, p.permission_name, p.permission_key, p.permission_desc, p.create_time, p.modified_time
+        from t_permission p
+        inner join t_role_permission rp on p.id = rp.permission_id
+        where rp.role_id = #{roleId}
+    </select>
+
+    <insert id="insert" parameterType="com.fangxuele.tool.push.domain.TPermission">
+        insert into t_permission (permission_name, permission_key, permission_desc, create_time, modified_time)
+        values (#{permissionName}, #{permissionKey}, #{permissionDesc}, datetime('now'), datetime('now'))
+    </insert>
+
+    <update id="update" parameterType="com.fangxuele.tool.push.domain.TPermission">
+        update t_permission
+        set permission_name = #{permissionName},
+            permission_key = #{permissionKey},
+            permission_desc = #{permissionDesc},
+            modified_time = datetime('now')
+        where id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        delete from t_permission
+        where id = #{id}
+    </delete>
+</mapper>

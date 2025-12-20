@@ -101,6 +101,16 @@ public class TMsgKefu implements Serializable {
         this.describe = describe == null ? null : describe.trim();
     }
 
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
     public String getUrl() {
         return url;
     }

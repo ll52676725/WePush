@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fangxuele.tool.push.dao.TOperationLogMapper">
+    <resultMap id="BaseResultMap" type="com.fangxuele.tool.push.domain.TOperationLog">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="username" jdbcType="VARCHAR" property="username"/>
+        <result column="operation_type" jdbcType="VARCHAR" property="operationType"/>
+        <result column="operation_desc" jdbcType="VARCHAR" property="operationDesc"/>
+        <result column="operation_target" jdbcType="VARCHAR" property="operationTarget"/>
+        <result column="operation_result" jdbcType="VARCHAR" property="operationResult"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select id, username, operation_type, operation_desc, operation_target, operation_result, create_time
+        from t_operation_log
+    </select>
+
+    <select id="selectByUserId" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select id, username, operation_type, operation_desc, operation_target, operation_result, create_time
+        from t_operation_log
+        where user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.fangxuele.tool.push.domain.TOperationLog">
+        insert into t_operation_log (user_id, username, operation_type, operation_desc, operation_target, operation_result, create_time)
+        values (#{userId}, #{username}, #{operationType}, #{operationDesc}, #{operationTarget}, #{operationResult}, datetime('now'))
+    </insert>
+</mapper>

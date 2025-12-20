@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.fangxuele.tool.push.dao.TMsgMaTemplateMapper">
     <resultMap id="BaseResultMap" type="com.fangxuele.tool.push.domain.TMsgMaTemplate">
@@ -12,6 +12,7 @@
         <result column="modified_time" jdbcType="VARCHAR" property="modifiedTime"/>
         <result column="preview_user" jdbcType="VARCHAR" property="previewUser"/>
         <result column="wx_account_id" jdbcType="INTEGER" property="wxAccountId"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
     </resultMap>
     <sql id="Base_Column_List">
         id, msg_type, msg_name, template_id, page, emphasis_keyword, create_time, modified_time,
@@ -136,6 +137,9 @@
             <if test="wxAccountId != null">
                 wx_account_id = #{wxAccountId,jdbcType=INTEGER},
             </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
         </set>
         where id = #{id,jdbcType=INTEGER}
     </update>
@@ -149,41 +153,42 @@
             create_time      = #{createTime,jdbcType=VARCHAR},
             modified_time    = #{modifiedTime,jdbcType=VARCHAR},
             preview_user     = #{previewUser,jdbcType=VARCHAR},
-            wx_account_id    = #{wxAccountId,jdbcType=INTEGER}
+            wx_account_id    = #{wxAccountId,jdbcType=INTEGER},
+            user_id          = #{userId,jdbcType=INTEGER}
         where id = #{id,jdbcType=INTEGER}
     </update>
-    <select id="selectByMsgTypeAndMsgName" resultMap="BaseResultMap">
+    <select id="selectByMsgTypeAndMsgName" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
         <include refid="Base_Column_List"/>
         from t_msg_ma_template
         where msg_type = #{msgType,jdbcType=INTEGER}
         and msg_name = #{msgName,jdbcType=VARCHAR}
     </select>
-    <update id="updateByMsgTypeAndMsgName" parameterType="com.fangxuele.tool.push.domain.TMsgMaTemplate">
+    <update id="updateByMsgTypeAndMsgName" parameterType="java.lang.Integer">
         update t_msg_ma_template
-        set template_id      = #{templateId,jdbcType=VARCHAR},
-            page             = #{page,jdbcType=VARCHAR},
-            emphasis_keyword = #{emphasisKeyword,jdbcType=VARCHAR},
-            modified_time    = #{modifiedTime,jdbcType=VARCHAR},
-            preview_user     = #{previewUser,jdbcType=VARCHAR},
-            wx_account_id    = #{wxAccountId,jdbcType=INTEGER}
+        set template_id      = #{record.templateId,jdbcType=VARCHAR},
+            page             = #{record.page,jdbcType=VARCHAR},
+            emphasis_keyword = #{record.emphasisKeyword,jdbcType=VARCHAR},
+            modified_time    = #{record.modifiedTime,jdbcType=VARCHAR},
+            preview_user     = #{record.previewUser,jdbcType=VARCHAR},
+            wx_account_id    = #{record.wxAccountId,jdbcType=INTEGER}
         where msg_type = #{msgType,jdbcType=INTEGER}
           and msg_name = #{msgName,jdbcType=VARCHAR}
     </update>
-    <select id="selectByMsgType" resultMap="BaseResultMap">
+    <select id="selectByMsgType" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
         <include refid="Base_Column_List"/>
         from t_msg_ma_template
         where msg_type = #{msgType,jdbcType=INTEGER}
         order by create_time desc
     </select>
-    <delete id="deleteByMsgTypeAndName">
+    <delete id="deleteByMsgTypeAndName" parameterType="java.lang.Integer">
         delete
         from t_msg_ma_template
         where msg_type = #{msgType,jdbcType=INTEGER}
           and msg_name = #{msgName,jdbcType=VARCHAR}
     </delete>
-    <select id="selectByMsgTypeAndWxAccountId" resultMap="BaseResultMap">
+    <select id="selectByMsgTypeAndWxAccountId" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
         <include refid="Base_Column_List"/>
         from t_msg_ma_template

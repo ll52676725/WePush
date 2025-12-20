@@ -28,7 +28,7 @@ public class PushData {
     /**
      * 总记录数
      */
-    static long totalRecords;
+    public static long totalRecords;
 
     /**
      * (异步发送)已处理数
@@ -134,12 +134,14 @@ public class PushData {
     /**
      * 重置推送数据
      */
-    static void reset() {
+    public static void reset() {
         running = true;
+        totalRecords = 0;
         processedRecords.reset();
         successRecords.reset();
         failRecords.reset();
         threadCount = 0;
+        allUser.clear();
         toSendList = Collections.synchronizedList(new LinkedList<>());
         toSendConcurrentLinkedQueue = new ConcurrentLinkedQueue<>();
         activeThreadConcurrentLinkedQueue = new ConcurrentLinkedQueue<>();

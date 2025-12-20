@@ -37,6 +37,7 @@ public class MainWindow {
     private JPanel messageTypePanel;
     private JPanel boostPanel;
     private JPanel infinityPanel;
+    private JPanel monitorPanel;
 
     private static MainWindow mainWindow;
 
@@ -73,8 +74,13 @@ public class MainWindow {
         mainWindow.getMessageTypePanel().add(MessageTypeForm.getInstance().getMessageTypePanel(), GRID_CONSTRAINTS);
         mainWindow.getBoostPanel().add(BoostForm.getInstance().getBoostPanel(), GRID_CONSTRAINTS);
         mainWindow.getInfinityPanel().add(InfinityForm.getInstance().getInfinityPanel(), GRID_CONSTRAINTS);
+        mainWindow.getMonitorPanel().add(MonitorForm.getInstance().getMonitorPanel(), GRID_CONSTRAINTS);
         mainWindow.getMessagePanel().setDividerLocation((int) (App.mainFrame.getWidth() / 5.6));
         mainWindow.getMainPanel().updateUI();
+    }
+
+    public JPanel getMonitorPanel() {
+        return monitorPanel;
     }
 
     {
@@ -157,6 +163,10 @@ public class MainWindow {
         if (settingPanelFont != null) settingPanel.setFont(settingPanelFont);
         settingPanel.setMinimumSize(new Dimension(-1, -1));
         tabbedPane.addTab("设置", settingPanel);
+        monitorPanel = new JPanel();
+        monitorPanel.setLayout(new GridLayoutManager(1, 1, new Insets(0, 0, 0, 0), -1, -1));
+        monitorPanel.setMinimumSize(new Dimension(-1, -1));
+        tabbedPane.addTab("实时监控", monitorPanel);
     }
 
     /**

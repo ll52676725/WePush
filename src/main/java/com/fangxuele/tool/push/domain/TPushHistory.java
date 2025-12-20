@@ -19,6 +19,16 @@ public class TPushHistory implements Serializable {
 
     private String modifiedTime;
 
+    private Long totalRecords;
+
+    private Long successRecords;
+
+    private Long failRecords;
+
+    private Long avgTime;
+
+    private Double successRate;
+
     private static final long serialVersionUID = 1L;
 
     public Integer getId() {
@@ -83,5 +93,45 @@ public class TPushHistory implements Serializable {
 
     public void setModifiedTime(String modifiedTime) {
         this.modifiedTime = modifiedTime == null ? null : modifiedTime.trim();
+    }
+
+    public Long getTotalRecords() {
+        return totalRecords;
+    }
+
+    public void setTotalRecords(Long totalRecords) {
+        this.totalRecords = totalRecords;
+    }
+
+    public Long getSuccessRecords() {
+        return successRecords;
+    }
+
+    public void setSuccessRecords(Long successRecords) {
+        this.successRecords = successRecords;
+    }
+
+    public Long getFailRecords() {
+        return failRecords;
+    }
+
+    public void setFailRecords(Long failRecords) {
+        this.failRecords = failRecords;
+    }
+
+    public Long getAvgTime() {
+        return avgTime;
+    }
+
+    public void setAvgTime(Long avgTime) {
+        this.avgTime = avgTime;
+    }
+
+    public Double getSuccessRate() {
+        return successRate;
+    }
+
+    public void setSuccessRate(Double successRate) {
+        this.successRate = successRate;
     }
 }

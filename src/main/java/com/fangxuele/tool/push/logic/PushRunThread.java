@@ -243,6 +243,13 @@ public class PushRunThread extends Thread {
             int tps = (totalSentCount - totalSentCountBefore) * 5;
             totalSentCountBefore = totalSentCount;
             pushForm.getTpsLabel().setText(String.valueOf(tps));
+
+            // 更新实时监控仪表盘
+            int progress = PushData.totalRecords > 0 ? (int) ((double) totalSentCount / PushData.totalRecords * 100) : 0;
+            String status = String.format("推送中... 已发送 %d/%d 条", totalSentCount, PushData.totalRecords);
+            DashboardForm.getInstance().updateCurrentStatus(progress, status, tps);
+            DashboardForm.getInstance().loadStatistics();
+
             ThreadUtil.safeSleep(200);
         }
     }

@@ -424,6 +424,17 @@ public class PushControl {
         tPushHistory.setCsvFile(file.getAbsolutePath());
         tPushHistory.setCreateTime(now);
         tPushHistory.setModifiedTime(now);
+        
+        // 设置统计数据
+        tPushHistory.setTotalCount((long) PushData.totalRecords);
+        tPushHistory.setSuccessCount((long) PushData.sendSuccessList.size());
+        tPushHistory.setFailCount((long) PushData.sendFailList.size());
+        if (PushData.startTime > 0 && PushData.endTime > 0) {
+            tPushHistory.setPushTime(PushData.endTime - PushData.startTime);
+        }
+        if (PushData.totalRecords > 0) {
+            tPushHistory.setSuccessRate((double) PushData.sendSuccessList.size() / PushData.totalRecords * 100);
+        }
 
         pushHistoryMapper.insertSelective(tPushHistory);
     }

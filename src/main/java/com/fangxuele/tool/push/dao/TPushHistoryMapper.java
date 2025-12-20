@@ -18,4 +18,8 @@ public interface TPushHistoryMapper {
     int updateByPrimaryKey(TPushHistory record);
 
     List<TPushHistory> selectByMsgType(int msgType);
+
+    List<TPushHistory> selectAll();
+
+    List<TPushHistory> selectLatest(int limit);
 }

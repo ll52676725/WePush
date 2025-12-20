@@ -16,6 +16,7 @@ import com.fangxuele.tool.push.logic.msgthread.MsgSendThread;
 import com.fangxuele.tool.push.ui.component.TableInCellProgressBarRenderer;
 import com.fangxuele.tool.push.ui.form.MessageEditForm;
 import com.fangxuele.tool.push.ui.form.PushForm;
+import com.fangxuele.tool.push.ui.form.MonitorForm;
 import com.fangxuele.tool.push.util.ConsoleUtil;
 import org.apache.commons.lang3.time.DateFormatUtils;
 
@@ -243,6 +244,10 @@ public class PushRunThread extends Thread {
             int tps = (totalSentCount - totalSentCountBefore) * 5;
             totalSentCountBefore = totalSentCount;
             pushForm.getTpsLabel().setText(String.valueOf(tps));
+            
+            // 更新实时监控数据
+            MonitorForm.getInstance().updateDisplay();
+            
             ThreadUtil.safeSleep(200);
         }
     }

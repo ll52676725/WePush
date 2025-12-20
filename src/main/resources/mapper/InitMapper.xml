@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.fangxuele.tool.push.dao.InitMapper">
     <update id="createAllTables" statementType="STATEMENT">
@@ -111,6 +111,73 @@
             color         text,
             create_time   datetime,
             modified_time datetime
+        );
+        
+        create table t_user
+        (
+            id            integer
+                constraint t_user_pk
+                    primary key autoincrement,
+            username      text not null
+                constraint t_user_username_uindex
+                    unique,
+            password      text not null,
+            real_name     text,
+            email         text,
+            role_id       integer default 2,
+            status        integer default 1,
+            create_time   datetime,
+            modified_time datetime
+        );
+
+        create table t_role
+        (
+            id            integer
+                constraint t_role_pk
+                    primary key autoincrement,
+            role_name     text not null
+                constraint t_role_role_name_uindex
+                    unique,
+            role_desc     text,
+            create_time   datetime,
+            modified_time datetime
+        );
+
+        create table t_permission
+        (
+            id               integer
+                constraint t_permission_pk
+                    primary key autoincrement,
+            permission_name  text not null,
+            permission_key   text not null
+                constraint t_permission_permission_key_uindex
+                    unique,
+            permission_desc  text,
+            create_time      datetime,
+            modified_time    datetime
+        );
+
+        create table t_role_permission
+        (
+            id            integer
+                constraint t_role_permission_pk
+                    primary key autoincrement,
+            role_id       integer,
+            permission_id integer
+        );
+
+        create table t_operation_log
+        (
+            id               integer
+                constraint t_operation_log_pk
+                    primary key autoincrement,
+            user_id          integer,
+            username         text,
+            operation_type   text,
+            operation_desc   text,
+            operation_target text,
+            operation_result text,
+            create_time      datetime
         );
     </update>
 </mapper>

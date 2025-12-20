@@ -19,6 +19,8 @@ public class TTemplateData implements Serializable {
 
     private String modifiedTime;
 
+    private Integer userId;
+
     private static final long serialVersionUID = 1L;
 
     public Integer getId() {
@@ -83,5 +85,13 @@ public class TTemplateData implements Serializable {
 
     public void setModifiedTime(String modifiedTime) {
         this.modifiedTime = modifiedTime == null ? null : modifiedTime.trim();
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 }

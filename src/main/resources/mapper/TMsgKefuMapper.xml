@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.fangxuele.tool.push.dao.TMsgKefuMapper">
     <resultMap id="BaseResultMap" type="com.fangxuele.tool.push.domain.TMsgKefu">
@@ -18,6 +18,7 @@
         <result column="app_id" jdbcType="VARCHAR" property="appId"/>
         <result column="page_path" jdbcType="VARCHAR" property="pagePath"/>
         <result column="thumb_media_id" jdbcType="VARCHAR" property="thumbMediaId"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
     </resultMap>
     <sql id="Base_Column_List">
         id, msg_type, msg_name, kefu_msg_type, content, title, img_url,
@@ -49,8 +50,7 @@
                 #{wxAccountId,jdbcType=INTEGER}, #{appId,jdbcType=VARCHAR}, #{pagePath,jdbcType=VARCHAR},
                 #{thumbMediaId,jdbcType=VARCHAR})
     </insert>
-    <insert id="insertSelective" parameterType="com.fangxuele.tool.push.domain.TMsgKefu" useGeneratedKeys="true"
-            keyColumn="id" keyProperty="id">
+    <insert id="insertSelective" parameterType="com.fangxuele.tool.push.domain.TMsgKefu" useGeneratedKeys="true" keyColumn="id" keyProperty="id">
         insert into t_msg_kefu
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -198,6 +198,9 @@
             <if test="pagePath != null">
                 page_path = #{pagePath,jdbcType=VARCHAR},
             </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
             <if test="thumbMediaId != null">
                 thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR},
             </if>
@@ -220,47 +223,47 @@
             wx_account_id  = #{wxAccountId,jdbcType=INTEGER},
             app_id         = #{appId,jdbcType=VARCHAR},
             page_path      = #{pagePath,jdbcType=VARCHAR},
-            thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR}
+            thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR},
+            user_id        = #{userId,jdbcType=INTEGER}
         where id = #{id,jdbcType=INTEGER}
     </update>
-    <select id="selectByMsgTypeAndMsgName" resultMap="BaseResultMap">
+    <select id="selectByMsgTypeAndMsgName" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
         <include refid="Base_Column_List"/>
         from t_msg_kefu
         where msg_type = #{msgType,jdbcType=INTEGER}
         and msg_name = #{msgName,jdbcType=VARCHAR}
     </select>
-    <update id="updateByMsgTypeAndMsgName" parameterType="com.fangxuele.tool.push.domain.TMsgKefu">
+    <update id="updateByMsgTypeAndMsgName" parameterType="java.lang.Integer">
         update t_msg_kefu
-        set kefu_msg_type  = #{kefuMsgType,jdbcType=VARCHAR},
-            content        = #{content,jdbcType=VARCHAR},
-            title          = #{title,jdbcType=VARCHAR},
-            img_url        = #{imgUrl,jdbcType=VARCHAR},
-            describe       = #{describe,jdbcType=VARCHAR},
-            url            = #{url,jdbcType=VARCHAR},
-            modified_time  = #{modifiedTime,jdbcType=VARCHAR},
-            preview_user   = #{previewUser,jdbcType=VARCHAR},
-            wx_account_id  = #{wxAccountId,jdbcType=INTEGER},
-            app_id         = #{appId,jdbcType=VARCHAR},
-            page_path      = #{pagePath,jdbcType=VARCHAR},
-            thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR}
-        where msg_type = #{msgType,jdbcType=INTEGER}
-          and msg_name = #{msgName,jdbcType=VARCHAR}
+        set kefu_msg_type  = #{record.kefuMsgType,jdbcType=VARCHAR},
+            content        = #{record.content,jdbcType=VARCHAR},
+            title          = #{record.title,jdbcType=VARCHAR},
+            img_url        = #{record.imgUrl,jdbcType=VARCHAR},
+            describe       = #{record.describe,jdbcType=VARCHAR},
+            url            = #{record.url,jdbcType=VARCHAR},
+            modified_time  = #{record.modifiedTime,jdbcType=VARCHAR},
+            preview_user   = #{record.previewUser,jdbcType=VARCHAR},
+            wx_account_id  = #{record.wxAccountId,jdbcType=INTEGER},
+            app_id         = #{record.appId,jdbcType=VARCHAR},
+            page_path      = #{record.pagePath,jdbcType=VARCHAR},
+            thumb_media_id = #{record.thumbMediaId,jdbcType=VARCHAR}
+        where msg_type = #{record.msgType,jdbcType=INTEGER}
+          and msg_name = #{record.msgName,jdbcType=VARCHAR}
     </update>
-    <select id="selectByMsgType" resultMap="BaseResultMap">
+    <select id="selectByMsgType" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
         <include refid="Base_Column_List"/>
         from t_msg_kefu
         where msg_type = #{msgType,jdbcType=INTEGER}
         order by create_time desc
     </select>
-    <delete id="deleteByMsgTypeAndName">
-        delete
-        from t_msg_kefu
+    <delete id="deleteByMsgTypeAndName" parameterType="java.lang.Integer">
+        delete from t_msg_kefu
         where msg_type = #{msgType,jdbcType=INTEGER}
           and msg_name = #{msgName,jdbcType=VARCHAR}
     </delete>
-    <select id="selectByMsgTypeAndWxAccountId" resultMap="BaseResultMap">
+    <select id="selectByMsgTypeAndWxAccountId" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
         <include refid="Base_Column_List"/>
         from t_msg_kefu

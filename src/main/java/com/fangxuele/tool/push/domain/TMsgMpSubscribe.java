@@ -99,6 +99,16 @@ public class TMsgMpSubscribe implements Serializable {
         this.wxAccountId = wxAccountId;
     }
 
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
     public String getCreateTime() {
         return createTime;
     }

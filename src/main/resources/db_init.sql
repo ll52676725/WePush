@@ -93,6 +93,7 @@ create table if not exists t_push_history
     msg_name      text,
     result        text,
     csv_file      text,
+    user_id       integer,
     create_time   datetime,
     modified_time datetime
 );
@@ -106,6 +107,7 @@ create table if not exists t_template_data
     name          text,
     value         text,
     color         text,
+    user_id       integer,
     create_time   datetime,
     modified_time datetime
 );
@@ -143,6 +145,7 @@ create table if not exists t_wx_account
     app_secret    text,
     token         text,
     aes_key       text,
+    user_id       integer,
     create_time   datetime,
     modified_time datetime
 );
@@ -176,6 +179,7 @@ create table if not exists t_wx_cp_app
     secret        text,
     token         text,
     aes_key       text,
+    user_id       integer,
     create_time   datetime,
     modified_time datetime
 );
@@ -197,6 +201,78 @@ create table if not exists t_msg_wx_cp
     btn_txt       text,
     create_time   datetime,
     modified_time datetime
+);
+
+-- 用户表
+create table if not exists t_user
+(
+    id            integer
+        constraint t_user_pk
+            primary key autoincrement,
+    username      text not null
+        constraint t_user_username_uindex
+            unique,
+    password      text not null,
+    real_name     text,
+    email         text,
+    role_id       integer default 2,
+    status        integer default 1,
+    create_time   datetime,
+    modified_time datetime
+);
+
+-- 角色表
+create table if not exists t_role
+(
+    id            integer
+        constraint t_role_pk
+            primary key autoincrement,
+    role_name     text not null
+        constraint t_role_role_name_uindex
+            unique,
+    role_desc     text,
+    create_time   datetime,
+    modified_time datetime
+);
+
+-- 权限表
+create table if not exists t_permission
+(
+    id               integer
+        constraint t_permission_pk
+            primary key autoincrement,
+    permission_name  text not null,
+    permission_key   text not null
+        constraint t_permission_permission_key_uindex
+            unique,
+    permission_desc  text,
+    create_time      datetime,
+    modified_time    datetime
+);
+
+-- 角色权限关联表
+create table if not exists t_role_permission
+(
+    id            integer
+        constraint t_role_permission_pk
+            primary key autoincrement,
+    role_id       integer,
+    permission_id integer
+);
+
+-- 操作日志表
+create table if not exists t_operation_log
+(
+    id               integer
+        constraint t_operation_log_pk
+            primary key autoincrement,
+    user_id          integer,
+    username         text,
+    operation_type   text,
+    operation_desc   text,
+    operation_target text,
+    operation_result text,
+    create_time      datetime
 );
 
 create unique index if not exists t_msg_wx_cp_msg_type_msg_name_uindex

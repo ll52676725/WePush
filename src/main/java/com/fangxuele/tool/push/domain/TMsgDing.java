@@ -99,6 +99,16 @@ public class TMsgDing implements Serializable {
         this.createTime = createTime == null ? null : createTime.trim();
     }
 
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
     public String getModifiedTime() {
         return modifiedTime;
     }

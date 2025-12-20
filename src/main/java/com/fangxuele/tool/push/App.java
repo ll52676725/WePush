@@ -1,7 +1,10 @@
 package com.fangxuele.tool.push;
 
+import com.fangxuele.tool.push.dao.TUserMapper;
+import com.fangxuele.tool.push.domain.TUser;
 import com.fangxuele.tool.push.ui.Init;
 import com.fangxuele.tool.push.ui.UiConsts;
+import com.fangxuele.tool.push.ui.dialog.LoginDialog;
 import com.fangxuele.tool.push.ui.form.LoadingForm;
 import com.fangxuele.tool.push.ui.form.MainWindow;
 import com.fangxuele.tool.push.ui.frame.MainFrame;
@@ -14,6 +17,7 @@ import org.apache.ibatis.session.SqlSession;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 /**
  * <pre>
@@ -48,6 +52,16 @@ public class App {
         Init.initTheme();
         mainFrame = new MainFrame();
         mainFrame.init();
+        
+        // 初始化默认用户
+        initDefaultUsers();
+        
+        // 显示登录对话框
+        if (!LoginDialog.showLogin(mainFrame)) {
+            System.exit(0);
+            return;
+        }
+
         JPanel loadingPanel = new LoadingForm().getLoadingPanel();
         mainFrame.add(loadingPanel);
         mainFrame.pack();
@@ -69,5 +83,29 @@ public class App {
         mainFrame.remove(loadingPanel);
         Init.fontSizeGuide();
         Init.initTray();
+    }
+    
+    /**
+     * 初始化默认用户数据
+     */
+    private static void initDefaultUsers() {
+        TUserMapper userMapper = sqlSession.getMapper(TUserMapper.class);
+        List<TUser> userList = userMapper.selectAll();
+        
+        if (userList == null || userList.isEmpty()) {
+            // 创建默认管理员用户
+            TUser adminUser = new TUser();
+            adminUser.setUsername("admin");
+            adminUser.setPassword("admin123");
+            adminUser.setRealName("管理员");
+            adminUser.setEmail("admin@example.com");
+            adminUser.setRoleId(1);
+            adminUser.setStatus(1);
+            
+            userMapper.insert(adminUser);
+            sqlSession.commit();
+            
+            log.info("已创建默认管理员用户: admin / admin123");
+        }
     }
 }

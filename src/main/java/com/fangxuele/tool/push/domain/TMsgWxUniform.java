@@ -144,4 +144,14 @@ public class TMsgWxUniform implements Serializable {
     public void setWxAccountId(Integer wxAccountId) {
         this.wxAccountId = wxAccountId;
     }
+
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
 }

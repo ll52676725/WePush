@@ -134,6 +134,7 @@ public class MailMsgForm implements IMsgForm {
 
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgMail.setPreviewUser(messageEditForm.getPreviewUserField().getText());
+            tMsgMail.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             if (existSameMsg) {
                 msgMailMapper.updateByMsgTypeAndMsgName(tMsgMail);

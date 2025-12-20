@@ -290,6 +290,8 @@ public class HttpMsgForm implements IMsgForm {
             tMsgHttp.setBodyType(bodyType);
             tMsgHttp.setCreateTime(now);
             tMsgHttp.setModifiedTime(now);
+            // 设置当前用户ID
+            tMsgHttp.setUserId(UserSession.getCurrentUser().getId());
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgHttp.setPreviewUser(messageEditForm.getPreviewUserField().getText());
 

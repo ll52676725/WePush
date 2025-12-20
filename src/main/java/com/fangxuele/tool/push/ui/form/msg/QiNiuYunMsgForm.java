@@ -157,6 +157,7 @@ public class QiNiuYunMsgForm implements IMsgForm {
             tMsgSms.setModifiedTime(now);
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgSms.setPreviewUser(messageEditForm.getPreviewUserField().getText());
+            tMsgSms.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             if (existSameMsg) {
                 msgSmsMapper.updateByMsgTypeAndMsgName(tMsgSms);

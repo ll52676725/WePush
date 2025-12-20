@@ -39,6 +39,8 @@ public class TWxMpUser implements Serializable {
 
     private String modifiedTime;
 
+    private Integer userId;
+
     private static final long serialVersionUID = 1L;
 
     public String getOpenId() {
@@ -183,5 +185,13 @@ public class TWxMpUser implements Serializable {
 
     public void setModifiedTime(String modifiedTime) {
         this.modifiedTime = modifiedTime == null ? null : modifiedTime.trim();
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 }

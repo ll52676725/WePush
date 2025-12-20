@@ -154,6 +154,7 @@ public class WxCpMsgForm implements IMsgForm {
 
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgWxCp.setPreviewUser(messageEditForm.getPreviewUserField().getText());
+            tMsgWxCp.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             if (existSameMsg) {
                 msgWxCpMapper.updateByMsgTypeAndMsgName(tMsgWxCp);

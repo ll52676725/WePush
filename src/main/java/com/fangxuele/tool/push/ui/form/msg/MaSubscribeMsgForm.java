@@ -174,6 +174,7 @@ public class MaSubscribeMsgForm implements IMsgForm {
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgMaSubscribe.setPreviewUser(messageEditForm.getPreviewUserField().getText());
             tMsgMaSubscribe.setWxAccountId(App.config.getWxAccountId());
+            tMsgMaSubscribe.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             if (existSameMsg) {
                 msgMaSubscribeMapper.updateByMsgTypeAndMsgName(tMsgMaSubscribe);

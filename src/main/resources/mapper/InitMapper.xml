@@ -16,7 +16,8 @@
             describe      text,
             url           text,
             create_time   datetime,
-            modified_time datetime
+            modified_time datetime,
+            user_id       integer
         );
         create unique index t_msg_kefu_msg_type_msg_name_uindex
             on t_msg_kefu (msg_type, msg_name);
@@ -38,7 +39,8 @@
             describe      text,
             kefu_url      text,
             create_time   datetime,
-            modified_time datetime
+            modified_time datetime,
+            user_id       integer
         );
         create unique index t_msg_kefu_priority_msg_type_msg_name_uindex
             on t_msg_kefu_priority (msg_type, msg_name);
@@ -53,7 +55,8 @@
             page             text,
             emphasis_keyword text,
             create_time      datetime,
-            modified_time    datetime
+            modified_time    datetime,
+            user_id          integer
         );
         create unique index t_msg_ma_template_msg_type_msg_name_uindex
             on t_msg_ma_template (msg_type, msg_name);
@@ -69,7 +72,8 @@
             ma_appid      text,
             ma_page_path  text,
             create_time   datetime,
-            modified_time datetime
+            modified_time datetime,
+            user_id       integer
         );
         create unique index t_msg_mp_template_msg_type_msg_name_uindex
             on t_msg_mp_template (msg_type, msg_name);
@@ -83,7 +87,8 @@
             template_id   text,
             content       text,
             create_time   datetime,
-            modified_time datetime
+            modified_time datetime,
+            user_id       integer
         );
         create unique index t_msg_sms_msg_type_msg_name_uindex
             on t_msg_sms (msg_type, msg_name);
@@ -98,7 +103,8 @@
             result        text,
             csv_file      text,
             create_time   datetime,
-            modified_time datetime
+            modified_time datetime,
+            user_id       integer
         );
         create table t_template_data
         (
@@ -110,7 +116,68 @@
             value         text,
             color         text,
             create_time   datetime,
+            modified_time datetime,
+            user_id       integer
+        );
+        create table t_user
+        (
+            id            integer
+                constraint t_user_pk
+                    primary key autoincrement,
+            username      text not null,
+            password      text not null,
+            nickname      text not null,
+            role_id       integer,
+            status        integer default 1,
+            create_time   datetime,
             modified_time datetime
+        );
+        create unique index t_user_username_uindex
+            on t_user (username);
+        create table t_role
+        (
+            id            integer
+                constraint t_role_pk
+                    primary key autoincrement,
+            role_name     text not null,
+            role_desc     text,
+            create_time   datetime,
+            modified_time datetime
+        );
+        create unique index t_role_role_name_uindex
+            on t_role (role_name);
+        create table t_permission
+        (
+            id            integer
+                constraint t_permission_pk
+                    primary key autoincrement,
+            permission_code text not null,
+            permission_name text not null,
+            permission_desc text,
+            create_time   datetime,
+            modified_time datetime
+        );
+        create unique index t_permission_permission_code_uindex
+            on t_permission (permission_code);
+        create table t_role_permission
+        (
+            id            integer
+                constraint t_role_permission_pk
+                    primary key autoincrement,
+            role_id       integer not null,
+            permission_id integer not null
+        );
+        create table t_operation_log
+        (
+            id            integer
+                constraint t_operation_log_pk
+                    primary key autoincrement,
+            user_id       integer,
+            username      text,
+            operation     text,
+            ip_address    text,
+            user_agent    text,
+            create_time   datetime
         );
     </update>
 </mapper>

@@ -224,6 +224,9 @@ public class MpTemplateMsgForm implements IMsgForm {
             tMsgMpTemplate.setCreateTime(now);
             tMsgMpTemplate.setModifiedTime(now);
 
+            // 设置当前用户ID
+            tMsgMpTemplate.setUserId(UserSession.getCurrentUser().getId());
+
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgMpTemplate.setPreviewUser(messageEditForm.getPreviewUserField().getText());
             tMsgMpTemplate.setWxAccountId(App.config.getWxAccountId());

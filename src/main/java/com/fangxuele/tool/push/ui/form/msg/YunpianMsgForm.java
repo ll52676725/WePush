@@ -76,6 +76,7 @@ public class YunpianMsgForm implements IMsgForm {
             tMsgSms.setContent(yunpianMsgContent);
             tMsgSms.setCreateTime(now);
             tMsgSms.setModifiedTime(now);
+            tMsgSms.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgSms.setPreviewUser(messageEditForm.getPreviewUserField().getText());

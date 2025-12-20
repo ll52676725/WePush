@@ -145,6 +145,7 @@ public class WxUniformMsgForm implements IMsgForm {
             tMsgWxUniform.setPage(page);
             tMsgWxUniform.setCreateTime(now);
             tMsgWxUniform.setModifiedTime(now);
+            tMsgWxUniform.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgWxUniform.setPreviewUser(messageEditForm.getPreviewUserField().getText());

@@ -155,7 +155,7 @@ public class UpYunMsgForm implements IMsgForm {
             tMsgSms.setTemplateId(templateId);
             tMsgSms.setCreateTime(now);
             tMsgSms.setModifiedTime(now);
-
+            tMsgSms.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgSms.setPreviewUser(messageEditForm.getPreviewUserField().getText());
 

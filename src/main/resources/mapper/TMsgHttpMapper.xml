@@ -15,10 +15,11 @@
         <result column="create_time" jdbcType="VARCHAR" property="createTime"/>
         <result column="modified_time" jdbcType="VARCHAR" property="modifiedTime"/>
         <result column="preview_user" jdbcType="VARCHAR" property="previewUser"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
     </resultMap>
     <sql id="Base_Column_List">
         id, msg_type, msg_name, method, url, params, headers, cookies, body, body_type, create_time,
-    modified_time, preview_user
+    modified_time, preview_user, user_id
     </sql>
     <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
         select
@@ -42,12 +43,12 @@
                                 method, url, params,
                                 headers, cookies, body,
                                 body_type, create_time, modified_time,
-                                preview_user)
+                                preview_user, user_id)
         values (#{id,jdbcType=INTEGER}, #{msgType,jdbcType=INTEGER}, #{msgName,jdbcType=VARCHAR},
                 #{method,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR}, #{params,jdbcType=VARCHAR},
                 #{headers,jdbcType=VARCHAR}, #{cookies,jdbcType=VARCHAR}, #{body,jdbcType=VARCHAR},
                 #{bodyType,jdbcType=VARCHAR}, #{createTime,jdbcType=VARCHAR}, #{modifiedTime,jdbcType=VARCHAR},
-                #{previewUser,jdbcType=VARCHAR})
+                #{previewUser,jdbcType=VARCHAR}, #{userId,jdbcType=INTEGER})
     </insert>
     <insert id="insertSelective" parameterType="com.fangxuele.tool.push.domain.TMsgHttp" useGeneratedKeys="true"
             keyColumn="id" keyProperty="id">
@@ -92,6 +93,9 @@
             <if test="previewUser != null">
                 preview_user,
             </if>
+            <if test="userId != null">
+                user_id,
+            </if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -132,6 +136,9 @@
             </if>
             <if test="previewUser != null">
                 #{previewUser,jdbcType=VARCHAR},
+            </if>
+            <if test="userId != null">
+                #{userId,jdbcType=INTEGER},
             </if>
         </trim>
     </insert>
@@ -174,6 +181,9 @@
             <if test="previewUser != null">
                 preview_user = #{previewUser,jdbcType=VARCHAR},
             </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
         </set>
         where id = #{id,jdbcType=INTEGER}
     </update>
@@ -190,7 +200,8 @@
             body_type     = #{bodyType,jdbcType=VARCHAR},
             create_time   = #{createTime,jdbcType=VARCHAR},
             modified_time = #{modifiedTime,jdbcType=VARCHAR},
-            preview_user  = #{previewUser,jdbcType=VARCHAR}
+            preview_user  = #{previewUser,jdbcType=VARCHAR},
+            user_id       = #{userId,jdbcType=INTEGER}
         where id = #{id,jdbcType=INTEGER}
     </update>
     <select id="selectByMsgTypeAndMsgName" resultMap="BaseResultMap">

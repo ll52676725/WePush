@@ -16,10 +16,11 @@
         <result column="modified_time" jdbcType="VARCHAR" property="modifiedTime"/>
         <result column="preview_user" jdbcType="VARCHAR" property="previewUser"/>
         <result column="wx_account_id" jdbcType="INTEGER" property="wxAccountId"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
     </resultMap>
     <sql id="Base_Column_List">
         id, msg_type, msg_name, mp_template_id, ma_template_id, mp_url, ma_appid, ma_page_path,
-    page, emphasis_keyword, create_time, modified_time, preview_user, wx_account_id
+    page, emphasis_keyword, create_time, modified_time, preview_user, wx_account_id, user_id
     </sql>
     <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
         select
@@ -56,12 +57,12 @@
                                       mp_template_id, ma_template_id, mp_url,
                                       ma_appid, ma_page_path, page,
                                       emphasis_keyword, create_time, modified_time,
-                                      preview_user, wx_account_id)
+                                      preview_user, wx_account_id, user_id)
         values (#{id,jdbcType=INTEGER}, #{msgType,jdbcType=INTEGER}, #{msgName,jdbcType=VARCHAR},
                 #{mpTemplateId,jdbcType=VARCHAR}, #{maTemplateId,jdbcType=VARCHAR}, #{mpUrl,jdbcType=VARCHAR},
                 #{maAppid,jdbcType=VARCHAR}, #{maPagePath,jdbcType=VARCHAR}, #{page,jdbcType=VARCHAR},
                 #{emphasisKeyword,jdbcType=VARCHAR}, #{createTime,jdbcType=VARCHAR}, #{modifiedTime,jdbcType=VARCHAR},
-                #{previewUser,jdbcType=VARCHAR}, #{wxAccountId,jdbcType=INTEGER})
+                #{previewUser,jdbcType=VARCHAR}, #{wxAccountId,jdbcType=INTEGER}, #{userId,jdbcType=INTEGER})
     </insert>
     <insert id="insertSelective" parameterType="com.fangxuele.tool.push.domain.TMsgWxUniform" useGeneratedKeys="true"
             keyColumn="id" keyProperty="id">
@@ -109,6 +110,9 @@
             <if test="wxAccountId != null">
                 wx_account_id,
             </if>
+            <if test="userId != null">
+                user_id,
+            </if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -152,6 +156,9 @@
             </if>
             <if test="wxAccountId != null">
                 #{wxAccountId,jdbcType=INTEGER},
+            </if>
+            <if test="userId != null">
+                #{userId,jdbcType=INTEGER},
             </if>
         </trim>
     </insert>
@@ -197,6 +204,9 @@
             <if test="wxAccountId != null">
                 wx_account_id = #{wxAccountId,jdbcType=INTEGER},
             </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
         </set>
         where id = #{id,jdbcType=INTEGER}
     </update>
@@ -214,7 +224,8 @@
             create_time      = #{createTime,jdbcType=VARCHAR},
             modified_time    = #{modifiedTime,jdbcType=VARCHAR},
             preview_user     = #{previewUser,jdbcType=VARCHAR},
-            wx_account_id    = #{wxAccountId,jdbcType=INTEGER}
+            wx_account_id    = #{wxAccountId,jdbcType=INTEGER},
+            user_id          = #{userId,jdbcType=INTEGER}
         where id = #{id,jdbcType=INTEGER}
     </update>
     <update id="updateByMsgTypeAndMsgName">
@@ -229,7 +240,8 @@
             create_time      = #{createTime,jdbcType=VARCHAR},
             modified_time    = #{modifiedTime,jdbcType=VARCHAR},
             preview_user     = #{previewUser,jdbcType=VARCHAR},
-            wx_account_id    = #{wxAccountId,jdbcType=INTEGER}
+            wx_account_id    = #{wxAccountId,jdbcType=INTEGER},
+            user_id          = #{userId,jdbcType=INTEGER}
         where msg_type = #{msgType,jdbcType=INTEGER}
           and msg_name = #{msgName,jdbcType=VARCHAR}
     </update>

@@ -23,6 +23,8 @@ public class TMsgMaTemplate implements Serializable {
 
     private Integer wxAccountId;
 
+    private Integer userId;
+
     private static final long serialVersionUID = 1L;
 
     public Integer getId() {
@@ -103,5 +105,13 @@ public class TMsgMaTemplate implements Serializable {
 
     public void setWxAccountId(Integer wxAccountId) {
         this.wxAccountId = wxAccountId;
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 }

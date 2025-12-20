@@ -18,11 +18,12 @@
         <result column="app_id" jdbcType="VARCHAR" property="appId"/>
         <result column="page_path" jdbcType="VARCHAR" property="pagePath"/>
         <result column="thumb_media_id" jdbcType="VARCHAR" property="thumbMediaId"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
     </resultMap>
     <sql id="Base_Column_List">
         id, msg_type, msg_name, kefu_msg_type, content, title, img_url,
                 describe, url, create_time,
-                        modified_time, preview_user, wx_account_id, app_id, page_path, thumb_media_id
+                        modified_time, preview_user, wx_account_id, app_id, page_path, thumb_media_id, user_id
     </sql>
     <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
         select
@@ -41,13 +42,13 @@
                                 img_url, describe, url,
                                 create_time, modified_time, preview_user,
                                 wx_account_id, app_id, page_path,
-                                thumb_media_id)
+                                thumb_media_id, user_id)
         values (#{id,jdbcType=INTEGER}, #{msgType,jdbcType=INTEGER}, #{msgName,jdbcType=VARCHAR},
                 #{kefuMsgType,jdbcType=VARCHAR}, #{content,jdbcType=VARCHAR}, #{title,jdbcType=VARCHAR},
                 #{imgUrl,jdbcType=VARCHAR}, #{describe,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR},
                 #{createTime,jdbcType=VARCHAR}, #{modifiedTime,jdbcType=VARCHAR}, #{previewUser,jdbcType=VARCHAR},
                 #{wxAccountId,jdbcType=INTEGER}, #{appId,jdbcType=VARCHAR}, #{pagePath,jdbcType=VARCHAR},
-                #{thumbMediaId,jdbcType=VARCHAR})
+                #{thumbMediaId,jdbcType=VARCHAR}, #{userId,jdbcType=INTEGER})
     </insert>
     <insert id="insertSelective" parameterType="com.fangxuele.tool.push.domain.TMsgKefu" useGeneratedKeys="true"
             keyColumn="id" keyProperty="id">
@@ -101,6 +102,9 @@
             <if test="thumbMediaId != null">
                 thumb_media_id,
             </if>
+            <if test="userId != null">
+                user_id,
+            </if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -151,6 +155,9 @@
             <if test="thumbMediaId != null">
                 #{thumbMediaId,jdbcType=VARCHAR},
             </if>
+            <if test="userId != null">
+                #{userId,jdbcType=INTEGER},
+            </if>
         </trim>
     </insert>
     <update id="updateByPrimaryKeySelective" parameterType="com.fangxuele.tool.push.domain.TMsgKefu">
@@ -198,6 +205,9 @@
             <if test="pagePath != null">
                 page_path = #{pagePath,jdbcType=VARCHAR},
             </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
             <if test="thumbMediaId != null">
                 thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR},
             </if>
@@ -206,21 +216,22 @@
     </update>
     <update id="updateByPrimaryKey" parameterType="com.fangxuele.tool.push.domain.TMsgKefu">
         update t_msg_kefu
-        set msg_type       = #{msgType,jdbcType=INTEGER},
-            msg_name       = #{msgName,jdbcType=VARCHAR},
-            kefu_msg_type  = #{kefuMsgType,jdbcType=VARCHAR},
-            content        = #{content,jdbcType=VARCHAR},
-            title          = #{title,jdbcType=VARCHAR},
-            img_url        = #{imgUrl,jdbcType=VARCHAR},
-            describe       = #{describe,jdbcType=VARCHAR},
-            url            = #{url,jdbcType=VARCHAR},
-            create_time    = #{createTime,jdbcType=VARCHAR},
-            modified_time  = #{modifiedTime,jdbcType=VARCHAR},
-            preview_user   = #{previewUser,jdbcType=VARCHAR},
-            wx_account_id  = #{wxAccountId,jdbcType=INTEGER},
-            app_id         = #{appId,jdbcType=VARCHAR},
-            page_path      = #{pagePath,jdbcType=VARCHAR},
-            thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR}
+        set msg_type = #{msgType,jdbcType=INTEGER},
+            msg_name = #{msgName,jdbcType=VARCHAR},
+            kefu_msg_type = #{kefuMsgType,jdbcType=VARCHAR},
+            content = #{content,jdbcType=VARCHAR},
+            title = #{title,jdbcType=VARCHAR},
+            img_url = #{imgUrl,jdbcType=VARCHAR},
+            describe = #{describe,jdbcType=VARCHAR},
+            url = #{url,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=VARCHAR},
+            modified_time = #{modifiedTime,jdbcType=VARCHAR},
+            preview_user = #{previewUser,jdbcType=VARCHAR},
+            wx_account_id = #{wxAccountId,jdbcType=INTEGER},
+            app_id = #{appId,jdbcType=VARCHAR},
+            page_path = #{pagePath,jdbcType=VARCHAR},
+            thumb_media_id = #{thumbMediaId,jdbcType=VARCHAR},
+            user_id = #{userId,jdbcType=INTEGER}
         where id = #{id,jdbcType=INTEGER}
     </update>
     <select id="selectByMsgTypeAndMsgName" resultMap="BaseResultMap">

@@ -9,9 +9,10 @@
         <result column="app_secret" jdbcType="VARCHAR" property="appSecret"/>
         <result column="create_time" jdbcType="VARCHAR" property="createTime"/>
         <result column="modified_time" jdbcType="VARCHAR" property="modifiedTime"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
     </resultMap>
     <sql id="Base_Column_List">
-        id, app_name, agent_id, app_key, app_secret, create_time, modified_time
+        id, app_name, agent_id, app_key, app_secret, create_time, modified_time, user_id
     </sql>
     <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
         select
@@ -27,10 +28,10 @@
     <insert id="insert" parameterType="com.fangxuele.tool.push.domain.TDingApp">
         insert into t_ding_app (id, app_name, agent_id,
                                 app_key, app_secret, create_time,
-                                modified_time)
+                                modified_time, user_id)
         values (#{id,jdbcType=INTEGER}, #{appName,jdbcType=VARCHAR}, #{agentId,jdbcType=VARCHAR},
                 #{appKey,jdbcType=VARCHAR}, #{appSecret,jdbcType=VARCHAR}, #{createTime,jdbcType=VARCHAR},
-                #{modifiedTime,jdbcType=VARCHAR})
+                #{modifiedTime,jdbcType=VARCHAR}, #{userId,jdbcType=INTEGER})
     </insert>
     <insert id="insertSelective" parameterType="com.fangxuele.tool.push.domain.TDingApp">
         insert into t_ding_app
@@ -56,6 +57,9 @@
             <if test="modifiedTime != null">
                 modified_time,
             </if>
+            <if test="userId != null">
+                user_id,
+            </if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -78,6 +82,9 @@
             </if>
             <if test="modifiedTime != null">
                 #{modifiedTime,jdbcType=VARCHAR},
+            </if>
+            <if test="userId != null">
+                #{userId,jdbcType=INTEGER},
             </if>
         </trim>
     </insert>
@@ -102,6 +109,9 @@
             <if test="modifiedTime != null">
                 modified_time = #{modifiedTime,jdbcType=VARCHAR},
             </if>
+            <if test="userId != null">
+                user_id = #{userId,jdbcType=INTEGER},
+            </if>
         </set>
         where id = #{id,jdbcType=INTEGER}
     </update>
@@ -112,7 +122,8 @@
             app_key       = #{appKey,jdbcType=VARCHAR},
             app_secret    = #{appSecret,jdbcType=VARCHAR},
             create_time   = #{createTime,jdbcType=VARCHAR},
-            modified_time = #{modifiedTime,jdbcType=VARCHAR}
+            modified_time = #{modifiedTime,jdbcType=VARCHAR},
+            user_id       = #{userId,jdbcType=INTEGER}
         where id = #{id,jdbcType=INTEGER}
     </update>
     <select id="selectByAppName" parameterType="java.lang.String" resultMap="BaseResultMap">

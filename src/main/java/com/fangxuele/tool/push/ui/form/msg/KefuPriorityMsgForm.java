@@ -153,6 +153,7 @@ public class KefuPriorityMsgForm implements IMsgForm {
             tMsgKefuPriority.setAppId(kefuAppId);
             tMsgKefuPriority.setPagePath(kefuPagePath);
             tMsgKefuPriority.setThumbMediaId(kefuThumbMediaId);
+            tMsgKefuPriority.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
 
             if (existSameMsg) {
                 msgKefuPriorityMapper.updateByMsgTypeAndMsgName(tMsgKefuPriority);

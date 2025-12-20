@@ -170,6 +170,9 @@ public class KefuMsgForm implements IMsgForm {
             tMsgKefu.setPagePath(kefuPagePath);
             tMsgKefu.setThumbMediaId(kefuThumbMediaId);
 
+            // 设置当前用户ID
+            tMsgKefu.setUserId(UserSession.getCurrentUser().getId());
+
             MessageEditForm messageEditForm = MessageEditForm.getInstance();
             tMsgKefu.setPreviewUser(messageEditForm.getPreviewUserField().getText());
             tMsgKefu.setWxAccountId(App.config.getWxAccountId());

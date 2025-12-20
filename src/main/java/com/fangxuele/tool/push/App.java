@@ -2,6 +2,7 @@ package com.fangxuele.tool.push;
 
 import com.fangxuele.tool.push.ui.Init;
 import com.fangxuele.tool.push.ui.UiConsts;
+import com.fangxuele.tool.push.ui.dialog.LoginDialog;
 import com.fangxuele.tool.push.ui.form.LoadingForm;
 import com.fangxuele.tool.push.ui.form.MainWindow;
 import com.fangxuele.tool.push.ui.frame.MainFrame;
@@ -69,5 +70,8 @@ public class App {
         mainFrame.remove(loadingPanel);
         Init.fontSizeGuide();
         Init.initTray();
+
+        // 显示登录对话框
+        new LoginDialog().setVisible(true);
     }
 }

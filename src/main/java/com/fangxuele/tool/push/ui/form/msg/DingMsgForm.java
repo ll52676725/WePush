@@ -205,6 +205,7 @@ public class DingMsgForm implements IMsgForm {
             tMsgDing.setMsgName(msgName);
             tMsgDing.setAgentId(appNameToAgentIdMap.get(getInstance().getAppNameComboBox().getSelectedItem()));
             tMsgDing.setDingMsgType(dingMsgType);
+            tMsgDing.setUserId(com.fangxuele.tool.push.util.UserSession.getCurrentUser().getId());
             DingMsg dingMsg = new DingMsg();
             dingMsg.setContent(content);
             dingMsg.setTitle(title);

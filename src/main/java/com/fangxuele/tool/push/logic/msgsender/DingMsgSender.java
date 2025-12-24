@@ -49,11 +49,17 @@ public class DingMsgSender implements IMsgSender {
 
     @Override
     public SendResult send(String[] msgData) {
+        long startTime = System.currentTimeMillis();
+        SendResult result;
         if ("work".equals(DingMsgMaker.radioType)) {
-            return sendWorkMsg(msgData);
+            result = sendWorkMsg(msgData);
         } else {
-            return sendRobotMsg(msgData);
+            result = sendRobotMsg(msgData);
         }
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        PushData.recordLatency(latency);
+        return result;
     }
 
     public SendResult sendWorkMsg(String[] msgData) {

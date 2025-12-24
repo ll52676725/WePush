@@ -37,6 +37,7 @@ public class WxUniformMsgSender implements IMsgSender {
 
     @Override
     public SendResult send(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         SendResult sendResult = new SendResult();
 
         try {
@@ -70,18 +71,18 @@ public class WxUniformMsgSender implements IMsgSender {
 
             if (PushControl.dryRun) {
                 sendResult.setSuccess(true);
-                return sendResult;
             } else {
                 WxMaSubscribeMsgSender.getWxMaService().getMsgService().sendUniformMsg(wxMaUniformMessage);
+                sendResult.setSuccess(true);
             }
         } catch (Exception e) {
             sendResult.setSuccess(false);
             sendResult.setInfo(e.getMessage());
             log.error(ExceptionUtils.getStackTrace(e));
-            return sendResult;
         }
-
-        sendResult.setSuccess(true);
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        PushData.recordLatency(latency);
         return sendResult;
     }
 

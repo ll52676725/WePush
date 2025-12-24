@@ -63,6 +63,7 @@ public class HttpMsgSender implements IMsgSender {
     }
 
     public HttpSendResult sendUseHutool(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         HttpSendResult sendResult = new HttpSendResult();
         HttpResponse httpResponse;
         try {
@@ -157,10 +158,14 @@ public class HttpMsgSender implements IMsgSender {
         sendResult.setCookies(cookiesBuilder.toString());
 
         sendResult.setSuccess(true);
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        PushData.recordLatency(latency);
         return sendResult;
     }
 
     public HttpSendResult sendUseOkHttp(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         HttpSendResult sendResult = new HttpSendResult();
         try {
             HttpMsg httpMsg = httpMsgMaker.makeMsg(msgData);
@@ -257,6 +262,9 @@ public class HttpMsgSender implements IMsgSender {
                 sendResult.setCookies(cookiesBuilder.toString());
 
                 sendResult.setSuccess(true);
+                long endTime = System.currentTimeMillis();
+                long latency = endTime - startTime;
+                PushData.recordLatency(latency);
                 return sendResult;
             }
         } catch (Exception e) {

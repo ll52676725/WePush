@@ -42,6 +42,7 @@ public class WxCpMsgSender implements IMsgSender {
 
     @Override
     public SendResult send(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         SendResult sendResult = new SendResult();
 
         try {
@@ -50,24 +51,24 @@ public class WxCpMsgSender implements IMsgSender {
             wxCpMessage.setToUser(openId);
             if (PushControl.dryRun) {
                 sendResult.setSuccess(true);
-                return sendResult;
             } else {
                 WxCpMessageSendResult wxCpMessageSendResult = wxCpService.getMessageService().send(wxCpMessage);
                 if (wxCpMessageSendResult.getErrCode() != 0 || StringUtils.isNoneEmpty(wxCpMessageSendResult.getInvalidUser())) {
                     sendResult.setSuccess(false);
                     sendResult.setInfo(wxCpMessageSendResult.toString());
                     log.error(wxCpMessageSendResult.toString());
-                    return sendResult;
+                } else {
+                    sendResult.setSuccess(true);
                 }
             }
         } catch (Exception e) {
             sendResult.setSuccess(false);
             sendResult.setInfo(e.getMessage());
             log.error(ExceptionUtils.getStackTrace(e));
-            return sendResult;
         }
-
-        sendResult.setSuccess(true);
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        PushData.recordLatency(latency);
         return sendResult;
     }
 

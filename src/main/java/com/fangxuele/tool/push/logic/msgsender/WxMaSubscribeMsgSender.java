@@ -35,6 +35,7 @@ public class WxMaSubscribeMsgSender implements IMsgSender {
 
     @Override
     public SendResult send(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         SendResult sendResult = new SendResult();
 
         try {
@@ -55,6 +56,11 @@ public class WxMaSubscribeMsgSender implements IMsgSender {
         }
 
         sendResult.setSuccess(true);
+
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
+
         return sendResult;
     }
 

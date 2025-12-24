@@ -20,17 +20,24 @@ public class WxKefuPriorMsgSender implements IMsgSender {
 
     @Override
     public SendResult send(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         SendResult sendResult = new SendResult();
 
         SendResult kefuMsgSendResult = wxKefuMsgSender.send(msgData);
         if (!kefuMsgSendResult.isSuccess()) {
             SendResult mpMsgSendResult = wxMpTemplateMsgSender.send(msgData);
             if (!mpMsgSendResult.isSuccess()) {
+                long endTime = System.currentTimeMillis();
+                long latency = endTime - startTime;
+                PushData.recordLatency(latency);
                 return mpMsgSendResult;
             }
         }
 
         sendResult.setSuccess(true);
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        PushData.recordLatency(latency);
         return sendResult;
     }
 

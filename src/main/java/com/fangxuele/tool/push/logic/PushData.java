@@ -132,6 +132,59 @@ public class PushData {
     public static long endTime = 0;
 
     /**
+     * 总延迟时间（所有请求的延迟之和）
+     */
+    public static LongAdder totalLatency = new LongAdder();
+
+    /**
+     * 最大延迟时间
+     */
+    public static long maxLatency = 0;
+
+    /**
+     * 最小延迟时间
+     */
+    public static long minLatency = Long.MAX_VALUE;
+
+    /**
+     * 平均延迟时间
+     */
+    public static double avgLatency = 0;
+
+    /**
+     * 最近的延迟时间记录（用于实时监控）
+     */
+    public static ConcurrentLinkedQueue<Long> recentLatencies = new ConcurrentLinkedQueue<>();
+
+    /**
+     * 记录延迟时间
+     */
+    public static void recordLatency(long latency) {
+        totalLatency.add(latency);
+        recentLatencies.add(latency);
+        if (latency > maxLatency) {
+            maxLatency = latency;
+        }
+        if (latency < minLatency) {
+            minLatency = latency;
+        }
+        // 保持最近的100个延迟记录
+        if (recentLatencies.size() > 100) {
+            recentLatencies.poll();
+        }
+    }
+
+    /**
+     * 计算平均延迟
+     */
+    public static void calculateAvgLatency() {
+        long processed = processedRecords.sum();
+        if (processed > 0) {
+            avgLatency = totalLatency.sum() / (double) processed;
+        }
+    }
+
+    /**
      * 重置推送数据
      */
     static void reset() {
@@ -148,6 +201,96 @@ public class PushData {
         sendFailList = Collections.synchronizedList(new LinkedList<>());
         startTime = 0;
         endTime = 0;
+        totalLatency.reset();
+        maxLatency = 0;
+        minLatency = Long.MAX_VALUE;
+        avgLatency = 0;
+        recentLatencies.clear();
+    }
+
+    /**
+     * 获取总成功数
+     * @return 总成功数
+     */
+    public static long getTotalSuccessCount() {
+        return successRecords.sum();
+    }
+
+    /**
+     * 获取总失败数
+     * @return 总失败数
+     */
+    public static long getTotalFailCount() {
+        return failRecords.sum();
+    }
+
+    /**
+     * 获取总处理数
+     * @return 总处理数
+     */
+    public static long getTotalCount() {
+        return processedRecords.sum();
+    }
+
+    /**
+     * 获取成功率
+     * @return 成功率（0-100）
+     */
+    public static double getSuccessRate() {
+        long total = processedRecords.sum();
+        if (total == 0) {
+            return 0;
+        }
+        return (successRecords.sum() / (double) total) * 100;
+    }
+
+    /**
+     * 获取平均延迟
+     * @return 平均延迟（毫秒）
+     */
+    public static double getAverageLatency() {
+        calculateAvgLatency();
+        return avgLatency;
+    }
+
+    /**
+     * 获取最大延迟
+     * @return 最大延迟（毫秒）
+     */
+    public static long getMaxLatency() {
+        return maxLatency;
+    }
+
+    /**
+     * 获取最小延迟
+     * @return 最小延迟（毫秒）
+     */
+    public static long getMinLatency() {
+        return minLatency == Long.MAX_VALUE ? 0 : minLatency;
+    }
+
+    /**
+     * 获取处理速度（条/秒）
+     * @return 处理速度
+     */
+    public static double getProcessSpeed() {
+        if (startTime == 0 || processedRecords.sum() == 0) {
+            return 0;
+        }
+        long currentTime = System.currentTimeMillis();
+        long elapsedTime = currentTime - startTime;
+        if (elapsedTime == 0) {
+            return 0;
+        }
+        return (processedRecords.sum() / (double) elapsedTime) * 1000;
+    }
+
+    /**
+     * 获取最近的延迟记录
+     * @return 最近的延迟记录列表
+     */
+    public static List<Long> getRecentLatencies() {
+        return new ArrayList<>(recentLatencies);
     }
 
 }

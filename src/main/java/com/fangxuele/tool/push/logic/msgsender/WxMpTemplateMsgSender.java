@@ -56,6 +56,7 @@ public class WxMpTemplateMsgSender implements IMsgSender {
 
     @Override
     public SendResult send(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         SendResult sendResult = new SendResult();
 
         try {
@@ -76,11 +77,17 @@ public class WxMpTemplateMsgSender implements IMsgSender {
         }
 
         sendResult.setSuccess(true);
+
+        long endTime = System.currentTimeMillis();
+        long latency = endTime - startTime;
+        com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
+
         return sendResult;
     }
 
     @Override
     public SendResult asyncSend(String[] msgData) {
+        long startTime = System.currentTimeMillis();
         SendResult sendResult = new SendResult();
         BoostForm boostForm = BoostForm.getInstance();
 
@@ -94,6 +101,11 @@ public class WxMpTemplateMsgSender implements IMsgSender {
                 // 总进度条
                 boostForm.getCompletedProgressBar().setValue(PushData.successRecords.intValue() + PushData.failRecords.intValue());
                 sendResult.setSuccess(true);
+
+                long endTime = System.currentTimeMillis();
+                long latency = endTime - startTime;
+                com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
+
                 return sendResult;
             } else {
                 String openId = msgData[0];
@@ -108,7 +120,7 @@ public class WxMpTemplateMsgSender implements IMsgSender {
                     RequestConfig config = RequestConfig.custom().setProxy((HttpHost) wxMpService.getRequestHttp().getRequestHttpProxy()).build();
                     httpPost.setConfig(config);
                 }
-                Future<HttpResponse> httpResponseFuture = getCloseableHttpAsyncClient().execute(httpPost, new CallBack(msgData));
+                Future<HttpResponse> httpResponseFuture = getCloseableHttpAsyncClient().execute(httpPost, new CallBack(msgData, startTime));
                 BoostPushRunThread.futureList.add(httpResponseFuture);
             }
         } catch (Exception e) {
@@ -127,6 +139,11 @@ public class WxMpTemplateMsgSender implements IMsgSender {
             sendResult.setSuccess(false);
             sendResult.setInfo(e.getMessage());
             log.error(e.toString());
+
+            long endTime = System.currentTimeMillis();
+            long latency = endTime - startTime;
+            com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
+
             return sendResult;
         }
 
@@ -233,9 +250,11 @@ public class WxMpTemplateMsgSender implements IMsgSender {
     static class CallBack implements FutureCallback<HttpResponse> {
 
         String[] msgData;
+        long startTime;
 
-        CallBack(String[] msgData) {
+        CallBack(String[] msgData, long startTime) {
             this.msgData = msgData;
+            this.startTime = startTime;
         }
 
         @Override
@@ -284,6 +303,10 @@ public class WxMpTemplateMsgSender implements IMsgSender {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+
+            long endTime = System.currentTimeMillis();
+            long latency = endTime - startTime;
+            com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
         }
 
         @Override
@@ -301,11 +324,19 @@ public class WxMpTemplateMsgSender implements IMsgSender {
             ConsoleUtil.boostConsoleOnly("发送失败:" + e.toString() + ";msgData:" + JSONUtil.toJsonPrettyStr(msgData));
             // 总进度条
             boostForm.getCompletedProgressBar().setValue(PushData.successRecords.intValue() + PushData.failRecords.intValue());
+
+            long endTime = System.currentTimeMillis();
+            long latency = endTime - startTime;
+            com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
         }
 
         @Override
         public void cancelled() {
             PushData.TO_SEND_COUNT.getAndDecrement();
+
+            long endTime = System.currentTimeMillis();
+            long latency = endTime - startTime;
+            com.fangxuele.tool.push.logic.PushData.recordLatency(latency);
         }
     }
 }

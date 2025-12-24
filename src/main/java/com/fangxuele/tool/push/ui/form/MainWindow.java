@@ -5,6 +5,7 @@ import com.fangxuele.tool.push.util.SystemUtil;
 import com.formdev.flatlaf.util.SystemInfo;
 import com.intellij.uiDesigner.core.GridConstraints;
 import com.intellij.uiDesigner.core.GridLayoutManager;
+import com.fangxuele.tool.push.ui.form.MonitorForm;
 import lombok.Getter;
 
 import javax.swing.*;
@@ -37,6 +38,7 @@ public class MainWindow {
     private JPanel messageTypePanel;
     private JPanel boostPanel;
     private JPanel infinityPanel;
+    private MonitorForm monitorForm = MonitorForm.getInstance();
 
     private static MainWindow mainWindow;
 
@@ -157,6 +159,7 @@ public class MainWindow {
         if (settingPanelFont != null) settingPanel.setFont(settingPanelFont);
         settingPanel.setMinimumSize(new Dimension(-1, -1));
         tabbedPane.addTab("设置", settingPanel);
+        tabbedPane.addTab("监控", monitorForm.getMonitorPanel());
     }
 
     /**
@@ -189,3 +192,4 @@ public class MainWindow {
     }
 
 }
+

@@ -2,6 +2,7 @@ package com.fangxuele.tool.push.logic.msgthread;
 
 import cn.hutool.log.Log;
 import cn.hutool.log.LogFactory;
+import com.fangxuele.tool.push.logic.MonitorManager;
 import com.fangxuele.tool.push.logic.PushData;
 import com.fangxuele.tool.push.ui.form.PushForm;
 import com.fangxuele.tool.push.util.ConsoleUtil;
@@ -69,27 +70,22 @@ public class BaseMsgThread extends Thread {
         this.endIndex = end;
     }
 
-    @Override
-    public void run() {
-
-    }
-
     /**
      * 初始化当前线程
      */
     public void initCurrentThread() {
-        ConsoleUtil.consoleWithLog("线程" + this.getName() + "负责处理第:" + startIndex + "-" + endIndex + "条数据");
+        // 初始化当前线程
+        MonitorManager.getInstance().updateThreadStatus(this.getName(), true);
+    }
 
-        list = PushData.toSendList.subList(startIndex, endIndex);
-
-        // 初始化线程列表行
-        pushTableLocal.set(PushForm.getInstance().getPushThreadTable());
-        successCountLocal.set(0);
-        failCountLocal.set(0);
-        pushTableLocal.get().setValueAt(successCountLocal.get(), tableRow, 2);
-        pushTableLocal.get().setValueAt(failCountLocal.get(), tableRow, 3);
-        pushTableLocal.get().setValueAt(list.size(), tableRow, 4);
-        pushTableLocal.get().setValueAt(0, tableRow, 5);
+    @Override
+    public void run() {
+        try {
+            // 执行推送逻辑
+        } finally {
+            // 线程结束，更新监控数据
+            MonitorManager.getInstance().updateThreadStatus(this.getName(), false);
+        }
     }
 
     /**
@@ -97,6 +93,8 @@ public class BaseMsgThread extends Thread {
      */
     public void currentThreadFinish() {
         ConsoleUtil.consoleWithLog(this.getName() + "已处理完第" + startIndex + "-" + endIndex + "条的数据");
+        // 更新线程状态
+        MonitorManager.getInstance().updateThreadStatus(this.getName(), false);
     }
 
     public int getTableRow() {
@@ -107,3 +105,4 @@ public class BaseMsgThread extends Thread {
         this.tableRow = tableRow;
     }
 }
+

@@ -8,6 +8,7 @@ import com.fangxuele.tool.push.logic.msgsender.IMsgSender;
 import com.fangxuele.tool.push.logic.msgsender.SendResult;
 import com.fangxuele.tool.push.ui.form.PushForm;
 import com.fangxuele.tool.push.util.ConsoleUtil;
+import com.fangxuele.tool.push.logic.MonitorManager;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.bouncycastle.util.Arrays;
 
@@ -48,7 +49,10 @@ public class MsgSendThread extends BaseMsgThread {
 
                 // 本条消息所需的数据
                 String[] msgData = list.get(i);
+                long startTime = System.currentTimeMillis();
                 SendResult sendResult = iMsgSender.send(msgData);
+                long endTime = System.currentTimeMillis();
+                long delay = endTime - startTime;
 
                 if (msgType == MessageTypeEnum.HTTP_CODE && PushControl.saveResponseBody) {
                     String body = sendResult.getInfo() == null ? "" : sendResult.getInfo();
@@ -66,6 +70,9 @@ public class MsgSendThread extends BaseMsgThread {
 
                     // 保存发送成功
                     PushData.sendSuccessList.add(msgData);
+
+                    // 更新监控数据
+                    MonitorManager.getInstance().updateStats(1, 1, 0, delay);
                 } else {
                     // 总发送失败+1
                     PushData.increaseFail();
@@ -80,6 +87,9 @@ public class MsgSendThread extends BaseMsgThread {
                     // 当前线程发送失败+1
                     failCountLocal.set(failCountLocal.get() + 1);
                     pushTableLocal.get().setValueAt(failCountLocal.get(), tableRow, 3);
+
+                    // 更新监控数据
+                    MonitorManager.getInstance().updateStats(1, 0, 1, delay);
                 }
 
                 // 当前线程进度条

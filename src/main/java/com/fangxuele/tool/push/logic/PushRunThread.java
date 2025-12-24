@@ -15,6 +15,7 @@ import com.fangxuele.tool.push.logic.msgthread.BaseMsgThread;
 import com.fangxuele.tool.push.logic.msgthread.MsgSendThread;
 import com.fangxuele.tool.push.ui.component.TableInCellProgressBarRenderer;
 import com.fangxuele.tool.push.ui.form.MessageEditForm;
+import com.fangxuele.tool.push.ui.form.MonitorForm;
 import com.fangxuele.tool.push.ui.form.PushForm;
 import com.fangxuele.tool.push.util.ConsoleUtil;
 import org.apache.commons.lang3.time.DateFormatUtils;
@@ -150,6 +151,9 @@ public class PushRunThread extends Thread {
             msgSendThread.setTableRow(i);
             msgSendThread.setName("T-" + i);
 
+            // 更新线程状态
+            MonitorManager.getInstance().updateThreadStatus(msgSendThread.getName(), true);
+
             data = new Object[6];
             data[0] = msgSendThread.getName();
             data[1] = startIndex + "-" + endIndex;
@@ -219,6 +223,9 @@ public class PushRunThread extends Thread {
                 } finally {
                     pushForm.getPushTotalProgressBar().setIndeterminate(false);
                 }
+                // 推送完成，更新监控数据
+                MonitorManager.getInstance().pushCompleted();
+
                 break;
             }
 
@@ -243,6 +250,10 @@ public class PushRunThread extends Thread {
             int tps = (totalSentCount - totalSentCountBefore) * 5;
             totalSentCountBefore = totalSentCount;
             pushForm.getTpsLabel().setText(String.valueOf(tps));
+
+            // 更新监控数据
+            MonitorManager.getInstance().updateStats(totalSentCount, successCount, failCount, 0);
+
             ThreadUtil.safeSleep(200);
         }
     }
